@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السجلات الإدارية - مدرسة الأشخرة للتعليم الأساسي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">الصفحة الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="achievements.html">ملف الإنجاز</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="school-info.html">معلومات المدرسة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="behavioral-violations.html">المخالفات السلوكية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teachers.html">المعلمين</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teacher-evaluation.html">تقييم المعلمين</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reports.html">التقارير والإحصائيات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="school-schedule.html">جدول المدرسي</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="administrative-records.html">السجلات الإدارية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teachers.html">شؤون الموظفين</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="school-buses.html">الحافلات المدرسية</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="auth.logout()">
+                            <i class="bi bi-box-arrow-right me-1"></i>
+                            تسجيل خروج
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main style="margin-top: 80px;">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h1>السجلات الإدارية</h1>
+                <p class="text-muted">إجراءات الخطة المدرسية والسجلات الإدارية</p>
+            </div>
+
+            <!-- إجراءات الخطة المدرسية -->
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-calendar-check text-primary" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">خطة المدرسية</h5>
+                            <p class="card-text">إجراءات خطة المدرسية الشهرية</p>
+                            <button class="btn btn-primary" onclick="showSchoolPlan()">عرض الخطة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-book text-primary" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">التحصيل الدراسي</h5>
+                            <p class="card-text">إدارة وتوثيق التحصيل الدراسي</p>
+                            <a href="academic-achievement.html" class="btn btn-primary">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-people text-success" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">مجلس اولياء الأمور</h5>
+                            <p class="card-text">سجلات ومحاضر اجتماعات مجلس اولياء الأمور</p>
+                            <a href="parents-council.html" class="btn btn-success">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-graph-up text-info" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">الانماء المهني</h5>
+                            <p class="card-text">برامج وأنشطة التنمية المهنية للمعلمين</p>
+                            <a href="professional-development.html" class="btn btn-info">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-clipboard-check text-warning" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">التقويم الذاتي</h5>
+                            <p class="card-text">عمليات التقويم الذاتي للمدرسة</p>
+                            <a href="self-evaluation.html" class="btn btn-warning">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-bar-chart text-danger" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">تطوير الأداء المدرسي</h5>
+                            <p class="card-text">خطط وبرامج تطوير الأداء المدرسي</p>
+                            <a href="school-performance.html" class="btn btn-danger">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-laptop text-secondary" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">حزمة التقنيات</h5>
+                            <p class="card-text">الأدوات والتقنيات المستخدمة في العملية التعليمية</p>
+                            <a href="technology-package.html" class="btn btn-secondary">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة عرض خطة المدرسية -->
+    <div class="modal fade" id="schoolPlanModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">خطة المدرسية</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6>شهر سبتمبر</h6>
+                                    <img src="https://via.placeholder.com/300x200?text=سبتمبر" alt="خطة سبتمبر" class="img-fluid rounded mb-3">
+                                    <button class="btn btn-sm btn-primary" onclick="uploadPlanImage('september')">رفع صورة</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6>شهر أكتوبر</h6>
+                                    <img src="https://via.placeholder.com/300x200?text=أكتوبر" alt="خطة أكتوبر" class="img-fluid rounded mb-3">
+                                    <button class="btn btn-sm btn-primary" onclick="uploadPlanImage('october')">رفع صورة</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6>شهر نوفمبر</h6>
+                                    <img src="https://via.placeholder.com/300x200?text=نوفمبر" alt="خطة نوفمبر" class="img-fluid rounded mb-3">
+                                    <button class="btn btn-sm btn-primary" onclick="uploadPlanImage('november')">رفع صورة</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6>شهر ديسمبر</h6>
+                                    <img src="https://via.placeholder.com/300x200?text=ديسمبر" alt="خطة ديسمبر" class="img-fluid rounded mb-3">
+                                    <button class="btn btn-sm btn-primary" onclick="uploadPlanImage('december')">رفع صورة</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6>شهر فبراير</h6>
+                                    <img src="https://via.placeholder.com/300x200?text=فبراير" alt="خطة فبراير" class="img-fluid rounded mb-3">
+                                    <button class="btn btn-sm btn-primary" onclick="uploadPlanImage('february')">رفع صورة</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6>شهر مارس</h6>
+                                    <img src="https://via.placeholder.com/300x200?text=مارس" alt="خطة مارس" class="img-fluid rounded mb-3">
+                                    <button class="btn btn-sm btn-primary" onclick="uploadPlanImage('march')">رفع صورة</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6>شهر أبريل</h6>
+                                    <img src="https://via.placeholder.com/300x200?text=أبريل" alt="خطة أبريل" class="img-fluid rounded mb-3">
+                                    <button class="btn btn-sm btn-primary" onclick="uploadPlanImage('april')">رفع صورة</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h6>شهر مايو</h6>
+                                    <img src="https://via.placeholder.com/300x200?text=مايو" alt="خطة مايو" class="img-fluid rounded mb-3">
+                                    <button class="btn btn-sm btn-primary" onclick="uploadPlanImage('may')">رفع صورة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>مدرسة الأشخرة للتعليم الأساسي</h5>
+                    <p class="mb-0">سلطنة عمان - تعليم متميز لأجيال المستقبل</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">&copy; 2025-2026 جميع الحقوق محفوظة</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        function showSchoolPlan() {
+            const modal = new bootstrap.Modal(document.getElementById('schoolPlanModal'));
+            modal.show();
+        }
+
+        function uploadPlanImage(month) {
+            // يمكن إضافة منطق رفع الصور هنا
+            alert('سيتم رفع صورة لشهر ' + month);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معلومات المدرسة - مدرسة الأشخرة للتعليم الأساسي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">الصفحة الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="achievements.html">ملف الإنجاز</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="school-info.html">معلومات المدرسة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="behavioral-violations.html">المخالفات السلوكية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teachers.html">المعلمين</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teacher-evaluation.html">تقييم المعلمين</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="auth.logout()">
+                            <i class="bi bi-box-arrow-right me-1"></i>
+                            تسجيل خروج
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main style="margin-top: 80px;">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h1>معلومات المدرسة</h1>
+                <p class="text-muted">تعريف المدرسة وتعليماتها</p>
+            </div>
+
+            <!-- معلومات أساسية عن المدرسة -->
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="bi bi-info-circle me-2"></i>
+                                معلومات أساسية
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="border rounded p-3 text-center">
+                                        <i class="bi bi-building text-primary" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">اسم المدرسة</h6>
+                                        <p class="text-muted mb-0">مدرسة الأخرة للتعليم الأساسي</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="border rounded p-3 text-center">
+                                        <i class="bi bi-hash text-success" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">المراحل الدراسية</h6>
+                                        <p class="text-muted mb-0">9 - 12</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="border rounded p-3 text-center">
+                                        <i class="bi bi-geo-alt text-info" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">الموقع</h6>
+                                        <p class="text-muted mb-0">سلطنة عمان</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="border rounded p-3 text-center">
+                                        <i class="bi bi-calendar text-warning" style="font-size: 2rem;"></i>
+                                        <h6 class="mt-2">سنة التأسيس</h6>
+                                        <p class="text-muted mb-0">2024</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خطة المدرسية -->
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-map me-2"></i>
+                                خطة المدرسية
+                            </h5>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-success" id="uploadImageBtn">
+                                    <i class="bi bi-upload me-1"></i>
+                                    رفع صورة
+                                </button>
+                                <button class="btn btn-sm btn-outline-primary" id="editPlanBtn">
+                                    <i class="bi bi-pencil me-1"></i>
+                                    تعديل
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="schoolPlanDisplay">
+                                <div class="text-muted text-center py-5">
+                                    <i class="bi bi-map" style="font-size: 3rem;"></i>
+                                    <p class="mt-3">لم يتم إضافة خطة مدرسية بعد</p>
+                                </div>
+                            </div>
+                            <div id="schoolPlanEdit" style="display: none;">
+                                <form id="schoolPlanForm">
+                                    <div class="mb-3">
+                                        <label for="planTitle" class="form-label">عنوان الخطة</label>
+                                        <input type="text" class="form-control" id="planTitle" placeholder="مثال: خطة المدرسة للعام الدراسي 2025-2026">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="planDescription" class="form-label">وصف الخطة</label>
+                                        <textarea class="form-control" id="planDescription" rows="6" placeholder="اكتب وصفاً شاملاً لخطة المدرسة..."></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="planObjectives" class="form-label">الأهداف الرئيسية</label>
+                                        <textarea class="form-control" id="planObjectives" rows="4" placeholder="اكتب الأهداف الرئيسية للخطة..."></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">صور الخطة</label>
+                                        <div id="planImagesContainer" class="row g-3">
+                                            <!-- سيتم عرض الصور هنا -->
+                                        </div>
+                                        <input type="file" class="form-control mt-2" id="planImageInput" accept="image/*" multiple style="display: none;">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="document.getElementById('planImageInput').click()">
+                                            <i class="bi bi-plus-circle me-1"></i>
+                                            إضافة صور
+                                        </button>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-check-lg me-1"></i>
+                                            حفظ
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" id="cancelPlanBtn">
+                                            <i class="bi bi-x-lg me-1"></i>
+                                            إلغاء
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تعريف المدرسة -->
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-file-text me-2"></i>
+                                تعريف المدرسة
+                            </h5>
+                            <button class="btn btn-sm btn-outline-primary" id="editSchoolInfoBtn">
+                                <i class="bi bi-pencil me-1"></i>
+                                تعديل
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="schoolInfoDisplay">
+                                <div class="text-muted text-center py-5">
+                                    <i class="bi bi-info-circle" style="font-size: 3rem;"></i>
+                                    <p class="mt-3">لم يتم إضافة تعريف للمدرسة بعد</p>
+                                </div>
+                            </div>
+                            <div id="schoolInfoEdit" style="display: none;">
+                                <form id="schoolInfoForm">
+                                    <div class="mb-3">
+                                        <label for="schoolDescription" class="form-label">تعريف المدرسة</label>
+                                        <textarea class="form-control" id="schoolDescription" rows="8" placeholder="اكتب تعريفاً شاملاً عن المدرسة..."></textarea>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-check-lg me-1"></i>
+                                            حفظ
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" id="cancelEditBtn">
+                                            <i class="bi bi-x-lg me-1"></i>
+                                            إلغاء
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تعليمات المدرسة -->
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="bi bi-list-check me-2"></i>
+                                تعليمات المدرسة
+                            </h5>
+                            <button class="btn btn-sm btn-outline-primary" id="editInstructionsBtn">
+                                <i class="bi bi-pencil me-1"></i>
+                                تعديل
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="instructionsDisplay">
+                                <div class="text-muted text-center py-5">
+                                    <i class="bi bi-list-check" style="font-size: 3rem;"></i>
+                                    <p class="mt-3">لم يتم إضافة تعليمات للمدرسة بعد</p>
+                                </div>
+                            </div>
+                            <div id="instructionsEdit" style="display: none;">
+                                <form id="instructionsForm">
+                                    <div class="mb-3">
+                                        <label for="schoolInstructions" class="form-label">تعليمات المدرسة</label>
+                                        <textarea class="form-control" id="schoolInstructions" rows="12" placeholder="اكتب تعليمات المدرسة..."></textarea>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-check-lg me-1"></i>
+                                            حفظ
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" id="cancelInstructionsBtn">
+                                            <i class="bi bi-x-lg me-1"></i>
+                                            إلغاء
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- رؤية المدرسة ورسالتها -->
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="row g-4">
+                        <!-- الرؤية -->
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="bi bi-eye me-2"></i>
+                                        الرؤية
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="text-muted">
+                                        أن تكون مدرسة الأخرة نموذجاً تعليمياً متميزاً في سلطنة عمان،
+                                        يساهم في بناء جيل مبدع ومتمكن قادر على مواجهة تحديات المستقبل.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الرسالة -->
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">
+                                        <i class="bi bi-bullseye me-2"></i>
+                                        الرسالة
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <p class="text-muted">
+                                        تقديم تعليم متميز وشامل للطلاب في المراحل 9-12،
+                                        من خلال بيئة تعليمية محفزة ومناهج حديثة وكادر تعليمي مؤهل.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأهداف -->
+            <div class="row mt-4">
+                <div class="col-lg-10 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="bi bi-target me-2"></i>
+                                الأهداف
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start">
+                                        <i class="bi bi-check-circle text-success me-3 mt-1"></i>
+                                        <div>
+                                            <h6>تطوير المهارات الأكاديمية</h6>
+                                            <p class="text-muted mb-0">تحقيق مستويات عالية في التحصيل الدراسي</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start">
+                                        <i class="bi bi-check-circle text-success me-3 mt-1"></i>
+                                        <div>
+                                            <h6>تنمية المهارات الحياتية</h6>
+                                            <p class="text-muted mb-0">بناء شخصية متوازنة ومسؤولة</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start">
+                                        <i class="bi bi-check-circle text-success me-3 mt-1"></i>
+                                        <div>
+                                            <h6>تشجيع الإبداع والابتكار</h6>
+                                            <p class="text-muted mb-0">تنمية التفكير النقدي والإبداعي</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-start">
+                                        <i class="bi bi-check-circle text-success me-3 mt-1"></i>
+                                        <div>
+                                            <h6>تعزيز القيم والأخلاق</h6>
+                                            <p class="text-muted mb-0">غرس القيم الإسلامية والأخلاقية</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/school-info.js"></script>
+</body>
+</html>

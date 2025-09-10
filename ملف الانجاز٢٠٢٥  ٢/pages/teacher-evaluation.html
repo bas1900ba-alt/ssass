@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم المعلمين - مدرسة الأشخرة للتعليم الأساسي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">الصفحة الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="achievements.html">ملف الإنجاز</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="school-info.html">معلومات المدرسة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="behavioral-violations.html">المخالفات السلوكية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="teachers.html">المعلمين</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="teacher-evaluation.html">تقييم المعلمين</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="auth.logout()">
+                            <i class="bi bi-box-arrow-right me-1"></i>
+                            تسجيل خروج
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main style="margin-top: 80px;">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h1>تقييم المعلمين</h1>
+                <p class="text-muted">نظام تقييم أداء المعلمين والمعلمات</p>
+            </div>
+
+            <!-- تنبيه للمستخدمين غير المصرح لهم -->
+            <div id="accessDeniedAlert" class="alert alert-warning" style="display: none;">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                هذه الصفحة متاحة للمسؤولين فقط. يرجى تسجيل الدخول بحساب إداري.
+            </div>
+
+            <!-- نموذج إضافة تقييم -->
+            <div id="evaluationFormSection" class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-star me-2"></i>
+                        إضافة تقييم جديد
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="evaluationForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="teacherSelect" class="form-label">اختيار المعلم</label>
+                            <select class="form-select" id="teacherSelect" required>
+                                <option value="">اختر المعلم...</option>
+                                <!-- سيتم تحميل المعلمين هنا -->
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="evaluationDate" class="form-label">تاريخ التقييم</label>
+                            <input type="date" class="form-control" id="evaluationDate" value="<?php echo date('Y-m-d'); ?>" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="evaluationType" class="form-label">نوع التقييم</label>
+                            <select class="form-select" id="evaluationType" required>
+                                <option value="">اختر نوع التقييم</option>
+                                <option value="تقييم دوري">تقييم دوري</option>
+                                <option value="تقييم سنوي">تقييم سنوي</option>
+                                <option value="تقييم تحسيني">تقييم تحسيني</option>
+                                <option value="تقييم تدريبي">تقييم تدريبي</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="evaluationPeriod" class="form-label">الفترة الزمنية</label>
+                            <select class="form-select" id="evaluationPeriod" required>
+                                <option value="">اختر الفترة</option>
+                                <option value="الفصل الدراسي الأول">الفصل الدراسي الأول</option>
+                                <option value="الفصل الدراسي الثاني">الفصل الدراسي الثاني</option>
+                                <option value="الفصل الصيفي">الفصل الصيفي</option>
+                                <option value="العام الدراسي كامل">العام الدراسي كامل</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">تقييم الأداء</label>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="teachingSkills" class="form-label">المهارات التدريسية</label>
+                                    <select class="form-select" id="teachingSkills" required>
+                                        <option value="">اختر التقييم</option>
+                                        <option value="ممتاز">ممتاز (90-100%)</option>
+                                        <option value="جيد جداً">جيد جداً (80-89%)</option>
+                                        <option value="جيد">جيد (70-79%)</option>
+                                        <option value="مقبول">مقبول (60-69%)</option>
+                                        <option value="ضعيف">ضعيف (أقل من 60%)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="classroomManagement" class="form-label">إدارة الفصل</label>
+                                    <select class="form-select" id="classroomManagement" required>
+                                        <option value="">اختر التقييم</option>
+                                        <option value="ممتاز">ممتاز (90-100%)</option>
+                                        <option value="جيد جداً">جيد جداً (80-89%)</option>
+                                        <option value="جيد">جيد (70-79%)</option>
+                                        <option value="مقبول">مقبول (60-69%)</option>
+                                        <option value="ضعيف">ضعيف (أقل من 60%)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="studentEngagement" class="form-label">مشاركة الطلاب</label>
+                                    <select class="form-select" id="studentEngagement" required>
+                                        <option value="">اختر التقييم</option>
+                                        <option value="ممتاز">ممتاز (90-100%)</option>
+                                        <option value="جيد جداً">جيد جداً (80-89%)</option>
+                                        <option value="جيد">جيد (70-79%)</option>
+                                        <option value="مقبول">مقبول (60-69%)</option>
+                                        <option value="ضعيف">ضعيف (أقل من 60%)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="communicationSkills" class="form-label">مهارات التواصل</label>
+                                    <select class="form-select" id="communicationSkills" required>
+                                        <option value="">اختر التقييم</option>
+                                        <option value="ممتاز">ممتاز (90-100%)</option>
+                                        <option value="جيد جداً">جيد جداً (80-89%)</option>
+                                        <option value="جيد">جيد (70-79%)</option>
+                                        <option value="مقبول">مقبول (60-69%)</option>
+                                        <option value="ضعيف">ضعيف (أقل من 60%)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label for="evaluationNotes" class="form-label">ملاحظات التقييم</label>
+                            <textarea class="form-control" id="evaluationNotes" rows="4" placeholder="اكتب ملاحظاتك حول أداء المعلم..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-2"></i>
+                                حفظ التقييم
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- قائمة التقييمات -->
+            <div id="evaluationsListSection" class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-list-stars me-2"></i>
+                        قائمة التقييمات
+                    </h5>
+                    <div class="d-flex gap-2">
+                        <input type="text" class="form-control form-control-sm" id="searchEvaluations" placeholder="البحث في التقييمات..." style="width: 200px;">
+                        <select class="form-select form-select-sm" id="filterEvaluationType" style="width: 150px;">
+                            <option value="">جميع الأنواع</option>
+                            <option value="تقييم دوري">تقييم دوري</option>
+                            <option value="تقييم سنوي">تقييم سنوي</option>
+                            <option value="تقييم تحسيني">تقييم تحسيني</option>
+                            <option value="تقييم تدريبي">تقييم تدريبي</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped" id="evaluationsTable">
+                            <thead>
+                                <tr>
+                                    <th>المعلم</th>
+                                    <th>نوع التقييم</th>
+                                    <th>التاريخ</th>
+                                    <th>التقييم العام</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="evaluationsTableBody">
+                                <!-- سيتم تحميل التقييمات هنا -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- رسالة عدم وجود تقييمات -->
+                    <div id="noEvaluationsMessage" class="text-center py-5 text-muted" style="display: none;">
+                        <i class="bi bi-star" style="font-size: 3rem;"></i>
+                        <p class="mt-3">لا توجد تقييمات مسجلة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إحصائيات التقييمات -->
+            <div id="evaluationStatsSection" class="row mt-4 g-4">
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-primary" id="totalEvaluations">0</h3>
+                            <p class="text-muted mb-0">إجمالي التقييمات</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-success" id="excellentEvaluations">0</h3>
+                            <p class="text-muted mb-0">تقييمات ممتازة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-warning" id="goodEvaluations">0</h3>
+                            <p class="text-muted mb-0">تقييمات جيدة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h3 class="text-info" id="needsImprovement">0</h3>
+                            <p class="text-muted mb-0">يحتاج تحسين</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة عرض تفاصيل التقييم -->
+    <div class="modal fade" id="evaluationDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تفاصيل التقييم</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="evaluationDetailsContent">
+                    <!-- سيتم تحميل تفاصيل التقييم هنا -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/teacher-evaluation.js"></script>
+</body>
+</html>
